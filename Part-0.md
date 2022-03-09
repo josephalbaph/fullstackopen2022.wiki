@@ -23,21 +23,27 @@
 1. Open Developer Console 
    * F12
    * ctrl-shift-i simultaneously. 
+
 2. Open Network tab 
+
 3. Check the Disable cache option. 
+
 4. Preserve log can also be useful: it saves the logs printed by the application when the page is reloaded.
 
 ![1e](https://user-images.githubusercontent.com/65155038/157379985-2bf4d819-683a-46b7-97a9-5e64f0d8c314.png)
 
 5. Open Console tab. 
+
 6. Open Network tab again
 
 ## HTTP GET
+
 * The server and the web browser communicate with each other using the HTTP protocol. 
 * The Network tab shows how the browser and the server communicate.
 
 1. Reload the page 
    * F5 key or the ↺ symbol on your browser
+
 2. Network tab shows two events happening
    * studies.cs.helsinki.fi/exampleapp page was fetched from the server
    * kuva.png image was downloaded
@@ -71,7 +77,7 @@ img tag makes the browser do a second HTTP-request to fetch the image kuva.png f
 
 ![6e](https://user-images.githubusercontent.com/65155038/157385063-eaf905a9-820f-4eab-8e67-0476f5281c71.png)
 
-4. Header shows:
+8. Header shows:
    * Request made to URL https://studies.cs.helsinki.fi/exampleapp/kuva.png 
    * Request Method used was GET.
    * Status Code 200 shows successful request.
@@ -80,7 +86,7 @@ img tag makes the browser do a second HTTP-request to fetch the image kuva.png f
 
 The browser uses this information to render the image correctly to the screen.
 
-## Sequence Diagram 
+### Sequence Diagram 
 
 Chain of events for opening https://studies.cs.helsinki.fi/exampleapp on a browser form the following sequence diagram:
 
@@ -90,13 +96,10 @@ Chain of events for opening https://studies.cs.helsinki.fi/exampleapp on a brows
 3. The browser renders the HTML page and the image to the screen.
 4. The HTML page begins to render before the image has been fetched from the server.
 
-Traditional web applications
-The homepage of the example application works like a traditional web application. When entering the page, the browser fetches the HTML document detailing the structure and the textual content of the page from the server.
-
-The server has formed this document somehow. The document can be a static text file saved into the server's directory. The server can also form the HTML documents dynamically according to the application code, using, for example, data from a database. The HTML code of the example application has been formed dynamically, because it contains information on the number of created notes.
+## Traditional web applications
 
 The HTML code of the homepage is as follows:
-
+```
 const getFrontPageHtml = (noteCount) => {
   return(`
     <!DOCTYPE html>
@@ -119,27 +122,44 @@ app.get('/', (req, res) => {
   const page = getFrontPageHtml(notes.length)
   res.send(page)
 })
-You don't have to understand the code just yet.
+```
 
-The content of the HTML page has been saved as a template string, or a string which allows for evaluating, for example, variables in the midst of it. The dynamically changing part of the homepage, the number of saved notes (in the code noteCount), is replaced by the current number of notes (in the code notes.length) in the template string.
+The HTML page is saved as a template string that evaluates the variables it contains.
 
-Writing HTML in the midst of the code is of course not smart, but for old-school PHP-programmers it was a normal practice.
+The dynamically changing part, the number of saved notes (noteCount), is replaced by the current number of notes (notes.length) in the template string on the server before being sent to the browser.
 
-In traditional web applications the browser is "dumb". It only fetches HTML data from the server, and all application logic is on the server. A server can be created, for example, using Java Spring like on the University of Helsinki course Web-palvelinohjelmointi, Python Flask (like on the course tietokantasovellus) or with Ruby on Rails.
+In this traditional web application, the browser is "dumb". All application logic is done by the server. 
 
-The example uses Express from Node.js. This course will use Node.js and Express to create web servers.
+This example uses Express from Node.js. 
 
-Running application logic in the browser
-Keep the Developer Console open. Empty the console by clicking the 🚫 symbol, or by typing clear() in the console. Now when you go to the notes page, the browser does 4 HTTP requests:
+### Running application logic in the browser
 
-fullstack content
-All of the requests have different types. The first request's type is document. It is the HTML code of the page, and it looks as follows:
+1. Clear the Developer Console
+   * Click the 🚫 symbol, 
+   * Type clear() in the console prompt. 
 
-fullstack content
-When we compare the page shown on the browser and the HTML code returned by the server, we notice that the code does not contain the list of notes. The head-section of the HTML contains a script-tag, which causes the browser to fetch a JavaScript file called main.js.
+2. Go to [notes](https://studies.cs.helsinki.fi/exampleapp/notes) page.
+   * Click the [notes](https://studies.cs.helsinki.fi/exampleapp/notes) lin.
+
+Browser does 4 HTTP requests:
+
+![8e](https://user-images.githubusercontent.com/65155038/157395984-bb217fb1-112d-4bb6-9963-4590db6d93df.png)
+
+All of the requests have different types. The first request type is document. 
+
+3. Click notes, then click Response tab to see HTML source code.
+   * HTML code of the page:
+
+![9e](https://user-images.githubusercontent.com/65155038/157397551-e8e6d672-879b-4d8a-8438-e94203252e95.png)
+
+* HTML code does not contain the list of notes. 
+* The head-section of the HTML contains a script tag that fetches main.js, a JavaScript file.
+
+4. Click main.js
 
 The JavaScript code looks as follows:
 
+```
 var xhttp = new XMLHttpRequest()
 
 xhttp.onreadystatechange = function() {
@@ -163,28 +183,33 @@ xhttp.onreadystatechange = function() {
 
 xhttp.open('GET', '/data.json', true)
 xhttp.send()
-The details of the code are not important right now, but some code has been included to spice up the images and the text. We will properly start coding in part 1. The sample code in this part is actually not relevant at all to the coding techniques of this course.
+```
 
-Some might wonder why xhttp-object is used instead of the modern fetch. This is due to not wanting to go into promises at all yet, and the code having a secondary role in this part. We will return to modern ways to make requests to the server in part 2.
+xhttp-object is used instead of the modern fetch. 
 
-Immediately after fetching the script tag, the browser begins to execute the code.
-
-The last two lines define that the browser does an HTTP GET request to the server's address /data.json:
-
+The last two lines define does an HTTP GET request to the server's address /data.json:
+```
 xhttp.open('GET', '/data.json', true)
 xhttp.send()
-This is the bottom-most request shown on the Network tab.
+```
 
-We can try going to the address https://studies.cs.helsinki.fi/exampleapp/data.json straight from the browser:
+This is shown on the Network tab as data.json
 
-fullstack content
-There we find the notes in JSON "raw data". By default, Chromium-based browsers are not too good at displaying JSON data. Plugins can be used to handle the formatting. Install, for example, JSONView on Chrome, and reload the page. The data is now nicely formatted:
+5. Click the data.json and Response tab to see data.json contents
 
-fullstack content
-So, the JavaScript code of the notes page above downloads the JSON-data containing the notes, and forms a bullet-point list from the note contents:
+6. You may also see data.json content using URL [https://studies.cs.helsinki.fi/exampleapp/data.json](https://studies.cs.helsinki.fi/exampleapp/data.json) straight from the browser:
 
-This is done by the following code:
+![10e](https://user-images.githubusercontent.com/65155038/157407843-3f792f5a-7cb5-498f-a895-21c2d269a80b.png)
 
+notes in JSON "raw data". 
+
+7. Install JSONView extension on Chrome
+
+![11e](https://user-images.githubusercontent.com/65155038/157408084-c2c37c1c-f2de-45ac-99d5-a8ab6efbe8d2.png)
+
+JavaScript code downloads data.json and forms a bullet-point list:
+
+````
 const data = JSON.parse(this.responseText)
 console.log(data)
 
@@ -199,29 +224,44 @@ data.forEach(function(note) {
 })
 
 document.getElementById('notes').appendChild(ul)
-The code first creates an unordered list with a ul-tag...
+```
 
+The code first creates an unordered list with a ul-tag.
+
+```
 var ul = document.createElement('ul')
 ul.setAttribute('class', 'notes')
-...and then adds one li-tag for each note. Only the content field of each note becomes the contents of the li-tag. The timestamps found in the raw data are not used for anything here.
+```
 
+Then adds one li-tag for each note. 
+
+* Only the content field of each note becomes the contents of the li-tag. 
+* The timestamps found in the raw data are not used.
+```
 data.forEach(function(note) {
   var li = document.createElement('li')
 
   ul.appendChild(li)
   li.appendChild(document.createTextNode(note.content))
 })
-Now open the Console-tab on your Developer Console:
+```
 
-fullstack content
-By clicking the little triangle at the beginning of the line, you can expand the text on the console.
+8. Open Console-tab on Developer Console
 
-fullstack content
-This output on the console is caused by the console.log command in the code:
+![12e](https://user-images.githubusercontent.com/65155038/157410040-3999abfc-63fc-458f-98de-07cf953e1ba7.png)
 
+9. Clicking the little triangle at the beginning of the line to expand
+
+![13e](https://user-images.githubusercontent.com/65155038/157410560-a3746528-ba24-485e-aea2-eaaf1988522b.png)
+
+This output on the console is caused by the console.log command.
+
+```
 const data = JSON.parse(this.responseText)
 console.log(data)
-So, after receiving data from the server, the code prints it to the console.
+```
+
+After receiving data from the server, the code prints it to the console.
 
 The Console tab and the console.log command will become very familiar to you during the course.
 
