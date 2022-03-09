@@ -39,41 +39,56 @@
 1. Reload the page 
    * F5 key or the ↺ symbol on your browser
 2. Network tab shows two events happening
+   * studies.cs.helsinki.fi/exampleapp page was fetched from the server
+   * kuva.png image was downloaded
 
 ![2e](https://user-images.githubusercontent.com/65155038/157381848-0a03c067-eb11-4742-81db-79f353422b37.png)
 
+3. Click the first to see more information
 
-The browser has fetched the contents of the page studies.cs.helsinki.fi/exampleapp from the server
-And has downloaded the image kuva.png
-fullstack content
-On a small screen you might have to widen the console window to see these.
+![3e](https://user-images.githubusercontent.com/65155038/157382529-34cecc3a-59d0-4b0e-8d49-182fc53c057d.png)
 
-Clicking the first event reveals more information on what's happening:
+4. General, the upper part, shows:
+   * Request made to URL https://studies.cs.helsinki.fi/exampleapp (though the address has changed slightly since this picture was taken) 
+   * Request Method used was GET.
+   * Status Code 200 shows successful request.
 
-fullstack content
-The upper part, General, shows that the browser made a request to the address https://studies.cs.helsinki.fi/exampleapp (though the address has changed slightly since this picture was taken) using the GET method, and that the request was successful, because the server response had the Status code 200.
+5. Response Headers, below General, shows:
+   * date: the exact time of the response. 
+   * content-type: text/HTML-page using charset utf8
 
-The request and the server response have several headers:
+![5e](https://user-images.githubusercontent.com/65155038/157384304-fcdd8cf0-fb65-44f2-aee6-d44aeb2002c9.png)
 
-fullstack content
-The Response headers on top tell us e.g. the size of the response in bytes, and the exact time of the response. An important header Content-Type tells us that the response is a text file in utf-8-format, contents of which have been formatted with HTML. This way the browser knows the response to be a regular HTML-page, and to render it to the browser 'like a web page'.
+6. Click Response tab
+   * response is an HTML-page. 
+   * HTML-page contains a div element, a heading, a link to the page notes, and an img tag, and displays the number of notes created.
 
-The Response tab shows the response data, a regular HTML-page. The body section determines the structure of the page rendered to the screen:
+![5e](https://user-images.githubusercontent.com/65155038/157384515-b34f2fc8-c6fb-469f-8e80-a6c66a358be3.png)
 
-fullstack content
-The page contains a div element, which in turn contains a heading, a link to the page notes, and an img tag, and displays the number of notes created.
+img tag makes the browser do a second HTTP-request to fetch the image kuva.png from the server. 
 
-Because of the img tag, the browser does a second HTTP-request to fetch the image kuva.png from the server. The details of the request are as follows:
+7. Click kuva.png
 
-fullstack content
-The request was made to the address https://studies.cs.helsinki.fi/exampleapp/kuva.png and its type is HTTP GET. The response headers tell us that the response size is 89350 bytes, and its Content-type is image/png, so it is a png image. The browser uses this information to render the image correctly to the screen.
+![6e](https://user-images.githubusercontent.com/65155038/157385063-eaf905a9-820f-4eab-8e67-0476f5281c71.png)
 
-The chain of events caused by opening the page https://studies.cs.helsinki.fi/exampleapp on a browser form the following sequence diagram:
+4. Header shows:
+   * Request made to URL https://studies.cs.helsinki.fi/exampleapp/kuva.png 
+   * Request Method used was GET.
+   * Status Code 200 shows successful request.
+   * Content-length is 89350 bytes
+   * Content-type is image/png, a png image. 
 
-fullstack content
-First, the browser sends an HTTP GET request to the server to fetch the HTML code of the page. The img tag in the HTML prompts the browser to fetch the image kuva.png. The browser renders the HTML page and the image to the screen.
+The browser uses this information to render the image correctly to the screen.
 
-Even though it is difficult to notice, the HTML page begins to render before the image has been fetched from the server.
+## Sequence Diagram 
+
+Chain of events for opening https://studies.cs.helsinki.fi/exampleapp on a browser form the following sequence diagram:
+
+![7e](https://user-images.githubusercontent.com/65155038/157385674-ec98c9ed-43b7-46a8-80d7-537efb25eb3b.png)
+1. the browser sends an HTTP GET request to the server to fetch the HTML code of the page. 
+2. The img tag in the HTML prompts the browser to fetch the image kuva.png. 
+3. The browser renders the HTML page and the image to the screen.
+4. The HTML page begins to render before the image has been fetched from the server.
 
 Traditional web applications
 The homepage of the example application works like a traditional web application. When entering the page, the browser fetches the HTML document detailing the structure and the textual content of the page from the server.
