@@ -126,10 +126,12 @@ const App = () => {
 Any JavaScript code within the curly braces is evaluated and the result of this evaluation is embedded into the defined place in the HTML produced by the component.
 
 ## JSX
-It seems like React components are returning HTML markup. However, this is not the case. The layout of React components is mostly written using JSX. Although JSX looks like HTML, we are actually dealing with a way to write JavaScript. Under the hood, JSX returned by React components is compiled into JavaScript.
+
+The layout of React components is mostly written using JSX. 
+Under the hood, JSX returned by React components is compiled into JavaScript.
 
 After compiling, our application looks like this:
-
+```
 const App = () => {
   const now = new Date()
   const a = 10
@@ -145,21 +147,29 @@ const App = () => {
     )
   )
 }
-The compiling is handled by Babel. Projects created with create-react-app are configured to compile automatically. We will learn more about this topic in part 7 of this course.
+```
 
-It is also possible to write React as "pure JavaScript" without using JSX. Although, nobody with a sound mind would actually do so.
+The compiling is handled by Babel. 
 
-In practice, JSX is much like HTML with the distinction that with JSX you can easily embed dynamic content by writing appropriate JavaScript within curly braces. The idea of JSX is quite similar to many templating languages, such as Thymeleaf used along with Java Spring, which are used on servers.
+Projects created with create-react-app are configured to compile automatically. 
 
-JSX is "XML-like", which means that every tag needs to be closed. For example, a newline is an empty element, which in HTML can be written as follows:
+JSX requires every tag needs to be closed. 
 
-<br>
-but when writing JSX, the tag needs to be closed:
+For example, newline in HTML can be
+```
+<be>
+```
 
+In JSX, the tag needs to be closed:
+```
 <br />
-Multiple components
-Let's modify the file App.js as follows (NB: import at the top of the file and export at the bottom are left out in these examples, now and in the future. They are still needed for the code to work):
+```
 
+## Multiple components
+
+Modify the file App.js
+
+```
 const Hello = () => {
   return (
     <div>
@@ -176,8 +186,11 @@ const App = () => {
     </div>
   )
 }
-We have defined a new component Hello and used it inside the component App. Naturally, a component can be used multiple times:
+```
 
+A component can be used multiple times:
+
+```
 const App = () => {
   return (
     <div>
@@ -188,15 +201,15 @@ const App = () => {
     </div>
   )
 }
-Writing components with React is easy, and by combining components, even a more complex application can be kept fairly maintainable. Indeed, a core philosophy of React is composing applications from many specialized reusable components.
+```
 
-Another strong convention is the idea of a root component called App at the top of the component tree of the application. Nevertheless, as we will learn in part 6, there are situations where the component App is not exactly the root, but is wrapped within an appropriate utility component.
+## props: passing data to components
 
-props: passing data to components
-It is possible to pass data to components using so called props.
+data is passed to components using props.
 
-Let's modify the component Hello as follows
+Modify Hello as follows
 
+```
 const Hello = (props) => {
   return (
     <div>
@@ -204,10 +217,11 @@ const Hello = (props) => {
     </div>
   )
 }
-Now the function defining the component has a parameter props. As an argument, the parameter receives an object, which has fields corresponding to all the "props" the user of the component defines.
+```
 
 The props are defined as follows:
 
+```
 const App = () => {
   return (
     <div>
@@ -217,10 +231,15 @@ const App = () => {
     </div>
   )
 }
-There can be an arbitrary number of props and their values can be "hard coded" strings or results of JavaScript expressions. If the value of the prop is achieved using JavaScript it must be wrapped with curly braces.
+```
 
-Let's modify the code so that the component Hello uses two props:
+There can be an arbitrary number of props and their values can be "hard coded" strings or results of JavaScript expressions. 
 
+If the value of the prop is achieved using JavaScript it must be wrapped with curly braces.
+
+Modify component Hello to use two props:
+
+```
 const Hello = (props) => {
   return (
     <div>
@@ -243,18 +262,21 @@ const App = () => {
     </div>
   )
 }
+```
+
 The props sent by the component App are the values of the variables, the result of the evaluation of the sum expression and a regular string.
 
-Some notes
-React has been configured to generate quite clear error messages. Despite this, you should, at least in the beginning, advance in very small steps and make sure that every change works as desired.
+## Some notes
 
-The console should always be open. If the browser reports errors, it is not advisable to continue writing more code, hoping for miracles. You should instead try to understand the cause of the error and, for example, go back to the previous working state:
+The console should always be open. If the browser reports errors, you should instead try to understand the cause of the error and, for example, go back to the previous working state:
 
-fullstack content
-It is good to remember that in React it is possible and worthwhile to write console.log() commands (which print to the console) within your code.
+![2a](https://user-images.githubusercontent.com/65155038/157438292-b5e44dfa-5f7b-4f53-98da-94af232c17f6.png)
 
-Also keep in mind that React component names must be capitalized. If you try defining a component as follows
+In React it is possible and worthwhile to write console.log() commands (which print to the console) within your code.
 
+React component names must be capitalized. If you try defining a component as follows
+
+```
 const footer = () => {
   return (
     <div>
@@ -262,8 +284,9 @@ const footer = () => {
     </div>
   )
 }
+```
 and use it like this
-
+```
 const App = () => {
   return (
     <div>
@@ -273,10 +296,14 @@ const App = () => {
     </div>
   )
 }
-the page is not going to display the content defined within the Footer component, and instead React only creates an empty footer element, i.e. the built-in HTML element instead of the custom React element of the same name. If you change the first letter of the component name to a capital letter, then React creates a div-element defined in the Footer component, which is rendered on the page.
+```
+the page is not going to display the content defined within the Footer component, and instead React only creates an empty footer element, i.e. the built-in HTML element instead of the custom React element of the same name. 
+
+If you change the first letter of the component name to a capital letter, then React creates a div-element defined in the Footer component, which is rendered on the page.
 
 Note that the content of a React component (usually) needs to contain one root element. If we, for example, try to define the component App without the outermost div-element:
 
+```
 const App = () => {
   return (
     <h1>Greetings</h1>
@@ -284,11 +311,15 @@ const App = () => {
     <Footer />
   )
 }
+```
+
 the result is an error message.
 
-fullstack content
+![3c](https://user-images.githubusercontent.com/65155038/157438542-03298e55-b819-4b73-a74d-cda912380731.png)
+
 Using a root element is not the only working option. An array of components is also a valid solution:
 
+```
 const App = () => {
   return [
     <h1>Greetings</h1>,
@@ -296,10 +327,13 @@ const App = () => {
     <Footer />
   ]
 }
+```
+
 However, when defining the root component of the application this is not a particularly wise thing to do, and it makes the code look a bit ugly.
 
 Because the root element is stipulated, we have "extra" div-elements in the DOM-tree. This can be avoided by using fragments, i.e. by wrapping the elements to be returned by the component with an empty element:
 
+```
 const App = () => {
   const name = 'Peter'
   const age = 10
@@ -313,15 +347,14 @@ const App = () => {
     </>
   )
 }
-It now compiles successfully, and the DOM generated by React no longer contains the extra div-element.
+```
 
-Exercises 1.1.-1.2.
+# Exercises 1.1.-1.2.
+
 Exercises are submitted through GitHub and by marking completed exercises in the submission application.
 
-You may submit all the exercises of this course into the same repository, or use multiple repositories. If you submit exercises of different parts into the same repository, please use a sensible naming scheme for the directories.
-
 One very functional file structure for the submission repository is as follows:
-
+```
 part0
 part1
   courseinfo
@@ -330,6 +363,20 @@ part1
 part2
   phonebook
   countries
+```
+
+Commands
+
+```
+mkdir ~/react/fullstackopen_exercises
+cd ~/react/fullstackopen_exercises
+
+docker run --privileged -dit -v ${PWD}/work:/work -w /work -p 3002:3000 -p 3003:3001 --name exercises node:17 /bin/sh
+
+docker exec -it exercises bash
+```
+
+
 See this example submission repository!
 
 For each part of the course there is a directory, which further branches into directories containing a series of exercises, like "unicafe" for part 1.
@@ -339,6 +386,7 @@ For each web application for a series of exercises, it is recommended to submit 
 The exercises are submitted one part at a time. When you have submitted the exercises for a part of the course you can no longer submit undone exercises for the same part.
 
 Note that in this part, there are more exercises besides those found below. Do not submit your work until you have completed all of the exercises you want to submit for the part.
+
 
 1.1: course information, step1
 The application that we will start working on in this exercise will be further developed in a few of the following exercises. In this and other upcoming exercise sets in this course, it is enough to only submit the final state of the application. If desired, you may also create a commit for each exercise of the series, but this is entirely optional.
