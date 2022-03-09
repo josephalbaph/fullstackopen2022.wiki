@@ -404,37 +404,6 @@ ReactDOM.render(
 )
 ```
 
-App.js 
-```
-const App = () => {
-  const course = 'Half Stack application development'
-  const part1 = 'Fundamentals of React'
-  const exercises1 = 10
-  const part2 = 'Using props to pass data'
-  const exercises2 = 7
-  const part3 = 'State of a component'
-  const exercises3 = 14
-
-  return (
-    <div>
-      <h1>{course}</h1>
-      <p>
-        {part1} {exercises1}
-      </p>
-      <p>
-        {part2} {exercises2}
-      </p>
-      <p>
-        {part3} {exercises3}
-      </p>
-      <p>Number of exercises {exercises1 + exercises2 + exercises3}</p>
-    </div>
-  )
-}
-
-export default App
-```
-
 Delete App.css, App.test.js, index.css, logo.svg, setupTests.js, reportWebVitals.js.
 
 ```
@@ -444,6 +413,14 @@ rm App.css App.test.js index.css logo.svg setupTests.js reportWebVitals.js
 
 Refactor the code so that it consists of three new components: Header, Content, and Total. 
 
+Run the command in the root of the project.
+```
+rm -rf .git 
+```
+
+1.2: course information, step2
+Refactor the Content component so that it does not render any names of parts or their number of exercises by itself. Instead it only renders three Part components of which each renders the name and number of exercises of one part.
+
 ```
 // Refactor the code so that it consists of three new components: Header, Content, and Total. 
 
@@ -452,17 +429,17 @@ const Header = (props) => (
     <h1>{props.course}</h1>
 )
 
+const Part = (props) => {
+  <p>
+    {props.part} {props.exercises}
+  </p>
+}
+
 const Content = (props) => (
   <div>
-      <p>
-        {props.part1} {props.exercises1}
-      </p>
-      <p>
-        {props.part2} {props.exercises2}
-      </p>
-      <p>
-        {props.part3} {props.exercises3}
-      </p>
+    <Part part={props.part1} exercise={props.exercises1} />
+    <Part part={props.part2} exercise={props.exercises2} />
+    <Part part={props.part3} exercise={props.exercises3} />
   </div>
 )
 
@@ -499,22 +476,3 @@ const App = () => {
 
 export default App
 ```
-
-run the command in the root of the project.
-```
-rm -rf .git 
-```
-
-1.2: course information, step2
-Refactor the Content component so that it does not render any names of parts or their number of exercises by itself. Instead it only renders three Part components of which each renders the name and number of exercises of one part.
-
-const Content = ... {
-  return (
-    <div>
-      <Part .../>
-      <Part .../>
-      <Part .../>
-    </div>
-  )
-}
-Our application passes on information in quite a primitive way at the moment, since it is based on individual variables. This situation will improve soon.
