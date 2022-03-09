@@ -6,26 +6,32 @@
 mkdir react/fullstackopen
 cd react/fullstackopn
 
-docker run -dit -p"3000:3000" -p"3001:3001" -v"$(pwd)/work:/work" --name fullstackopen node:16
+docker run -dit -p"3000:3000" -p"3001:3001" -v"$(pwd)/work:/work" -w /work --name fullstackopen node:16 /bin/
+docker exec -it fullstackopen bash
 ```
 
-Attach using VSCode
+## Part1
 
-##
-Let's create an application called part1 and navigate to its directory.
+* Create an application called part1 and navigate to its directory.
 
+```
 npx create-react-app part1
 cd part1
-The application is run as follows
+```
 
+* The application is run as follows
+
+```
 npm start
-By default, the application runs in localhost port 3000 with the address http://localhost:3000
+```
 
-Your default browser should launch automatically. Open the browser console immediately. Also open a text editor so that you can view the code as well as the web-page at the same time on the screen:
+localhost port 3000 with the address http://localhost:3000
 
-fullstack content
-The code of the application resides in the src folder. Let's simplify the default code such that the contents of the file index.js look like:
+![1e](https://user-images.githubusercontent.com/65155038/157430324-3c525eac-d3b8-46ac-9391-51c2cb6857c2.png)
 
+* Edit src/index.js 
+
+```
 import ReactDOM from 'react-dom'
 import App from './App'
 
@@ -33,8 +39,10 @@ ReactDOM.render(
   <App />,
   document.getElementById('root')
 )
-and file App.js looks like this
+```
 
+* Edit src/App.js
+```
 const App = () => (
   <div>
     <p>Hello world</p>
@@ -42,39 +50,49 @@ const App = () => (
 )
 
 export default App
-The files App.css, App.test.js, index.css, logo.svg, setupTests.js and reportWebVitals.js may be deleted as they are not needed in our application right now.
+```
 
-Component
-The file App.js now defines a React component with the name App. The command on the final line of file index.js
+* Delete  App.css, App.test.js, index.css, logo.svg, setupTests.js and reportWebVitals.js 
 
+## Component
+
+App.js defines React component named App. 
+
+index.js renders App component into div-element 'root' defined in the file public/index.html
+
+```
 ReactDOM.render(<App />, document.getElementById('root'))
-renders its contents into the div-element, defined in the file public/index.html, having the id value 'root'.
+```
 
-By default, the file public/index.html doesn't contain any HTML markup that is visible to us in the browser. You can try adding some HTML into the file. However, when using React, all content that needs to be rendered is usually defined as React components.
+App.js
 
-Let's take a closer look at the code defining the component:
-
+```
 const App = () => (
   <div>
     <p>Hello world</p>
   </div>
 )
-As you probably guessed, the component will be rendered as a div-tag, which wraps a p-tag containing the text Hello world.
+```
 
-Technically the component is defined as a JavaScript function. The following is a function (which does not receive any parameters):
+The component is defined as a JavaScript function. 
 
+```
 () => (
   <div>
     <p>Hello world</p>
   </div>
 )
-The function is then assigned to a constant variable App:
+```
 
+assigned to a constant variable App:
+
+```
 const App = ...
-There are a few ways to define functions in JavaScript. Here we will use arrow functions, which are described in a newer version of JavaScript known as ECMAScript 6, also called ES6.
+```
 
-Because the function consists of only a single expression we have used a shorthand, which represents this piece of code:
+ECMAScript 6, also called ES6.
 
+```
 const App = () => {
   return (
     <div>
@@ -82,26 +100,17 @@ const App = () => {
     </div>
   )
 }
-In other words, the function returns the value of the expression.
+```
 
-The function defining the component may contain any kind of JavaScript code. Modify your component to be as follows and observe what happens in the console:
+Modify App.js
 
-const App = () => {
-  console.log('Hello from component')
-  return (
-    <div>
-      <p>Hello world</p>
-    </div>
-  )
-}
-It is also possible to render dynamic content inside of a component.
-
-Modify the component as follows:
-
+```
 const App = () => {
   const now = new Date()
   const a = 10
   const b = 20
+
+  console.log('Hello from component')
 
   return (
     <div>
@@ -112,9 +121,11 @@ const App = () => {
     </div>
   )
 }
+```
+
 Any JavaScript code within the curly braces is evaluated and the result of this evaluation is embedded into the defined place in the HTML produced by the component.
 
-JSX
+## JSX
 It seems like React components are returning HTML markup. However, this is not the case. The layout of React components is mostly written using JSX. Although JSX looks like HTML, we are actually dealing with a way to write JavaScript. Under the hood, JSX returned by React components is compiled into JavaScript.
 
 After compiling, our application looks like this:
