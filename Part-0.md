@@ -99,6 +99,7 @@ Chain of events for opening https://studies.cs.helsinki.fi/exampleapp on a brows
 ## Traditional web applications
 
 The HTML code of the homepage is as follows:
+
 ```
 const getFrontPageHtml = (noteCount) => {
   return(`
@@ -263,11 +264,9 @@ console.log(data)
 
 After receiving data from the server, the code prints it to the console.
 
-The Console tab and the console.log command will become very familiar to you during the course.
+### Event handlers and Callback functions
 
-Event handlers and Callback functions
-The structure of this code is a bit odd:
-
+```
 var xhttp = new XMLHttpRequest()
 
 xhttp.onreadystatechange = function() {
@@ -276,21 +275,39 @@ xhttp.onreadystatechange = function() {
 
 xhttp.open('GET', '/data.json', true)
 xhttp.send()
-The request to the server is sent on the last line, but the code to handle the response can be found further up. What's going on?
+```
 
+The request to the server is sent on the last line, but the code to handle the response can be found before the request is sent.
+
+```
 xhttp.onreadystatechange = function () {
-On this line, an event handler for event onreadystatechange is defined for the xhttp object doing the request. When the state of the object changes, the browser calls the event handler function. The function code checks that the readyState equals 4 (which depicts the situation The operation is complete) and that the HTTP status code of the response is 200.
+```
 
+On this line, an event handler for event onreadystatechange is defined for the xhttp object doing the request. 
+
+When the state of the object changes, the browser calls the event handler function. 
+
+The function code checks that the readyState equals 4 (the operation is complete) and that the HTTP status code of the response is 200.
+
+```
 xhttp.onreadystatechange = function() {
   if (this.readyState == 4 && this.status == 200) {
     // code that takes care of the server response
   }
 }
-The mechanism of invoking event handlers is very common in JavaScript. Event handler functions are called callback functions. The application code does not invoke the functions itself, but the runtime environment - the browser, invokes the function at an appropriate time, when the event has occurred.
+```
 
-Document Object Model or DOM
-We can think of HTML-pages as implicit tree structures.
+The mechanism of invoking event handlers is very common in JavaScript. 
 
+Event handler functions are called callback functions. 
+
+The application code does not invoke the functions, but the runtime environment of the browser, invokes the function when the event has occurred.
+
+### Document Object Model or DOM
+
+HTML-pages has tree structures.
+
+````
 html
   head
     link
@@ -306,17 +323,20 @@ html
       form
         input
         input
+```
+
 The same treelike structure can be seen on the console tab Elements.
 
-fullstack content
+
+![14e](https://user-images.githubusercontent.com/65155038/157411978-0ddab922-ce4d-4502-bafd-41a1c85e9a1f.png)
+
 The functioning of the browser is based on the idea of depicting HTML elements as a tree.
 
-Document Object Model, or DOM, is an Application Programming Interface (API) which enables programmatic modification of the element trees corresponding to web-pages.
-
-The JavaScript code introduced in the previous chapter used the DOM-API to add a list of notes to the page.
+Document Object Model, or DOM, is an Application Programming Interface (API) which enables programmatic modification of the element trees 
+corresponding to web-pages.
 
 The following code creates a new node to the variable ul, and adds some child nodes to it:
-
+```
 var ul = document.createElement('ul')
 
 data.forEach(function(note) {
@@ -325,35 +345,64 @@ data.forEach(function(note) {
   ul.appendChild(li)
   li.appendChild(document.createTextNode(note.content))
 })
-Finally, the tree branch of the ul variable is connected to its proper place in the HTML tree of the whole page:
+```
 
+Finally, the tree branch of the ul variable is connected to its proper place in the HTML tree of the whole page.
+
+```
 document.getElementById('notes').appendChild(ul)
-Manipulating the document-object from console
-The topmost node of the DOM tree of an HTML document is called the document object. We can perform various operations on a web-page using the DOM-API. You can access the document object by typing document into the Console-tab:
+```
 
-fullstack content
-Let's add a new note to the page from the console.
 
-First, we'll get the list of notes from the page. The list is in the first ul-element of the page:
+### Manipulating the document-object from console
 
+The topmost node of the DOM tree of an HTML document is called the document object. 
+
+We can perform various operations on a web-page using the DOM-API. 
+
+You can access the document object by typing document into the Console-tab:
+
+1. Open Console-tab on Developer note
+
+Get the list of notes from the page. 
+
+The list is in the first ul-element of the page:
+
+```
 list = document.getElementsByTagName('ul')[0]
-Then create a new li-element and add some text content to it:
+```
 
+Create a new li-element and add some text content to it:
+
+```
 newElement = document.createElement('li')
 newElement.textContent = 'Page manipulation from console is easy'
-And add the new li-element to the list:
+```
 
+Add the new li-element to the list:
+
+```
 list.appendChild(newElement)
-fullstack content
-Even though the page updates on your browser, the changes are not permanent. If the page is reloaded, the new note will disappear, because the changes were not pushed to the server. The JavaScript code the browser fetches will always create the list of notes based on JSON-data from the address https://studies.cs.helsinki.fi/exampleapp/data.json.
+```
 
-CSS
+![16e](https://user-images.githubusercontent.com/65155038/157412721-296b3f8a-09dd-47a3-abde-5780491219dd.png)
+
+Even though the page updates on your browser, the changes are not permanent. 
+
+If the page is reloaded, the new note will disappear, because the changes were not pushed to the server. 
+
+The JavaScript code the browser fetches will always create the list of notes based on JSON-data from the address 
+https://studies.cs.helsinki.fi/exampleapp/data.json.
+
+### CSS
+
 The head element of the HTML code of the Notes page contains a link tag, which determines that the browser must fetch a CSS style sheet from the address main.css.
 
 Cascading Style Sheets, or CSS, is a style sheet language used to determine the appearance of web pages.
 
 The fetched CSS-file looks as follows:
 
+```
 .container {
   padding: 10px;
   border: 1px solid; 
@@ -362,6 +411,8 @@ The fetched CSS-file looks as follows:
 .notes {
   color: blue;
 }
+```
+
 The file defines two class selectors. These are used to select certain parts of the page and to define styling rules to style them.
 
 A class selector definition always starts with a period, and contains the name of the class.
@@ -370,53 +421,86 @@ The classes are attributes, which can be added to HTML elements.
 
 CSS attributes can be examined on the elements tab of the console:
 
-fullstack content
+![17e](https://user-images.githubusercontent.com/65155038/157413645-d6f8ab05-66e6-44af-9daf-c29c58eb024e.png)
+
 The outermost div element has the class container. The ul element containing the list of notes has the class notes.
 
-The CSS rule defines that elements with the container class will be outlined with a one pixel wide border. It also sets 10 pixel padding on the element. This adds some empty space between the element's content and the border.
+The CSS rule defines that elements with the container class will be outlined with a one pixel wide border. 
+
+It also sets 10 pixel padding on the element. This adds some empty space between the element's content and the border.
 
 The second CSS rule sets the text color of the notes as blue.
 
-HTML elements can also have other attributes apart from classes. The div element containing the notes has an id attribute. JavaScript code uses the id to find the element.
+HTML elements can also have other attributes apart from classes. 
+
+The div element containing the notes has an id attribute. 
+
+JavaScript code uses the id to find the element.
 
 The Elements tab of the console can be used to change the styles of the elements.
 
-fullstack content
+![18e](https://user-images.githubusercontent.com/65155038/157413829-3bda223c-8570-4158-977a-acd58d39020a.png)
+
 Changes made on the console will not be permanent. If you want to make lasting changes, they must be saved to the CSS style sheet on the server.
 
-Loading a page containing JavaScript - review
+### Loading a page containing JavaScript - review
+
 Let's review what happens when the page https://studies.cs.helsinki.fi/exampleapp/notes is opened on the browser.
 
-fullstack content
-The browser fetches the HTML code defining the content and the structure of the page from the server using an HTTP GET request.
-Links in the HTML code cause the browser to also fetch the CSS style sheet main.css...
-...and a JavaScript code file main.js
-The browser executes the JavaScript code. The code makes an HTTP GET request to the address https://studies.cs.helsinki.fi/exampleapp/data.json, which returns the notes as JSON data.
-When the data has been fetched, the browser executes an event handler, which renders the notes to the page using the DOM-API.
-Forms and HTTP POST
+![19e](https://user-images.githubusercontent.com/65155038/157413955-125d8f8a-93ef-4257-8994-b6a30005e707.png)
+
+* The browser fetches the HTML code defining the content and the structure of the page from the server using an HTTP GET request.
+
+* Links in the HTML code cause the browser to also fetch the CSS style sheet main.css...
+
+* ...and a JavaScript code file main.js
+
+* The browser executes the JavaScript code. The code makes an HTTP GET request to the address https://studies.cs.helsinki.fi/exampleapp/data.json, which returns the notes as JSON data.
+
+* When the data has been fetched, the browser executes an event handler, which renders the notes to the page using the DOM-API.
+
+### Forms and HTTP POST
+
 Next let's examine how adding a new note is done.
 
 The Notes page contains a form-element.
 
-fullstack content
-When the button on the form is clicked, the browser will send the user input to the server. Let's open the Network tab and see what submitting the form looks like:
+![20e](https://user-images.githubusercontent.com/65155038/157414360-cb727aa7-4034-4f66-81b1-28220230cada.png)
 
-fullstack content
+When the button on the form is clicked, the browser will send the user input to the server. Let's open the _Network_ tab and see what submitting the form looks like:
+
+![21e](https://user-images.githubusercontent.com/65155038/157414566-b877a9b8-818e-43d4-9906-8f3104ea5744.png)
+
 Surprisingly, submitting the form causes no less than five HTTP requests. The first one is the form submit event. Let's zoom into it:
 
-fullstack content
-It is an HTTP POST request to the server address new_note. The server responds with HTTP status code 302. This is a URL redirect, with which the server asks the browser to do a new HTTP GET request to the address defined in the header's Location - the address notes.
+![22e](https://user-images.githubusercontent.com/65155038/157414658-48cd4cea-2633-4771-bf1d-6c942af0acb3.png)
 
-So, the browser reloads the Notes page. The reload causes three more HTTP requests: fetching the style sheet (main.css), the JavaScript code (main.js), and the raw data of the notes (data.json).
+It is an HTTP POST request to the server address new_note. 
+
+The server responds with HTTP status code 302. 
+
+This is a URL redirect, with which the server asks the browser to do a new HTTP GET request to the address defined in the header's Location - the address notes.
+
+So, the browser reloads the Notes page. 
+
+The reload causes three more HTTP requests: 
+* fetching the style sheet (main.css), 
+* the JavaScript code (main.js), and 
+* the raw data of the notes (data.json).
 
 The network tab also shows the data submitted with the form:
 
-fullstack content
+![23e](https://user-images.githubusercontent.com/65155038/157414989-150e088b-6654-4bc9-afc2-6c4413b6a37a.png)
+
 The Form tag has attributes action and method, which define that submitting the form is done as an HTTP POST request to the address new_note.
 
-fullstack content
-The code on the server responsible for the POST request is quite simple (NB: this code is on the server, and not on the JavaScript code fetched by the browser):
+![24e](https://user-images.githubusercontent.com/65155038/157415043-a8f64c52-9fcd-40fe-a2da-65c930f704c7.png)
 
+The code on the server responsible for the POST request is quite simple 
+
+NB: this code is on the server, and not on the JavaScript code fetched by the browser
+
+```
 app.post('/new_note', (req, res) => {
   notes.push({
     content: req.body.note,
@@ -425,21 +509,27 @@ app.post('/new_note', (req, res) => {
 
   return res.redirect('/notes')
 })
+```
+
 Data is sent as the body of the POST-request.
 
 The server can access the data by accessing the req.body field of the request object req.
 
 The server creates a new note object, and adds it to an array called notes.
 
+```
 notes.push({
   content: req.body.note,
   date: new Date(),
 })
+```
+
 The Note objects have two fields: content containing the actual content of the note, and date containing the date and time the note was created.
 
 The server does not save new notes to a database, so new notes disappear when the server is restarted.
 
-AJAX
+### AJAX
+
 The Notes page of the application follows an early-nineties style of web development and "uses Ajax". As such, it's on the crest of the wave of early 2000's web technology.
 
 AJAX (Asynchronous JavaScript and XML) is a term introduced in February 2005 on the back of advancements in browser technology to describe a new revolutionary approach that enabled the fetching of content to web pages using JavaScript included within the HTML, without the need to rerender the page.
@@ -449,11 +539,13 @@ Prior to the AJAX era, all web pages worked like the traditional web application
 The Notes page uses AJAX to fetch the notes data. Submitting the form still uses the traditional mechanism of submitting web-forms.
 
 The application URLs reflect the old, carefree times. JSON data is fetched from the url https://studies.cs.helsinki.fi/exampleapp/data.json and new notes are sent to the URL https://studies.cs.helsinki.fi/exampleapp/new_note.
+
 Nowadays URLs like these would not be considered acceptable, as they don't follow the generally acknowledged conventions of RESTful APIs, which we'll look into more in part 3
 
 The thing termed AJAX is now so commonplace that it's taken for granted. The term has faded into oblivion, and the new generation has not even heard of it.
 
-Single page app
+### Single page app
+
 In our example app, the home page works like a traditional web-page: All of the logic is on the server, and the browser only renders the HTML as instructed.
 
 The Notes page gives some of the responsibility, generating the HTML code for existing notes, to the browser. The browser tackles this task by executing the JavaScript code it fetched from the server. The code fetches the notes from the server as JSON-data and adds HTML elements for displaying the notes to the page using the DOM-API.
@@ -464,27 +556,34 @@ The Notes page of our application bears some resemblance to SPA-style apps, but 
 
 A single page app version of our example application can be found at https://studies.cs.helsinki.fi/exampleapp/spa. At first glance, the application looks exactly the same as the previous one. The HTML code is almost identical, but the JavaScript file is different (spa.js) and there is a small change in how the form-tag is defined:
 
-fullstack content
+![25e](https://user-images.githubusercontent.com/65155038/157415468-9c10bb1a-f153-44f3-8d9b-830f99902aed.png)
+
 The form has no action or method attributes to define how and where to send the input data.
 
 Open the Network-tab and empty it. When you now create a new note, you'll notice that the browser sends only one request to the server.
 
-fullstack content
+![26e](https://user-images.githubusercontent.com/65155038/157415574-12e05b2d-0373-48c0-b774-8532bb2c4cc3.png)
+
 The POST request to the address new_note_spa contains the new note as JSON-data containing both the content of the note (content) and the timestamp (date):
 
+```
 {
   content: "single page app does not reload the whole page",
   date: "2019-05-25T15:15:59.905Z"
 }
+```
+
 The Content-Type header of the request tells the server that the included data is represented in the JSON format.
 
-fullstack content
+![27e](https://user-images.githubusercontent.com/65155038/157415676-8ca9316f-8723-473a-b37b-89433dbe9045.png)
+
 Without this header, the server would not know how to correctly parse the data.
 
 The server responds with status code 201 created. This time the server does not ask for a redirect, the browser stays on the same page, and it sends no further HTTP requests.
 
 The SPA version of the app does not send the form data in the traditional way, but instead uses the JavaScript code it fetched from the server. We'll look into this code a bit, even though understanding all the details of it is not important just yet.
 
+```
 var form = document.getElementById('notes_form')
 form.onsubmit = function(e) {
   e.preventDefault()
@@ -499,12 +598,16 @@ form.onsubmit = function(e) {
   redrawNotes()
   sendToServer(note)
 }
+
+```
+
 The command document.getElementById('notes_form') instructs the code to fetch the form-element from the page, and to register an event handler to handle the form submit event. The event handler immediately calls the method e.preventDefault() to prevent the default handling of form submit. The default method would send the data to the server and cause a new GET request, which we don't want to happen.
 
 Then the event handler creates a new note, adds it to the notes list with the command notes.push(note), rerenders the note list on the page and sends the new note to the server.
 
 The code for sending the note to the server is as follows:
 
+```
 var sendToServer = function(note) {
   var xhttpForPost = new XMLHttpRequest()
   // ...
@@ -515,11 +618,14 @@ var sendToServer = function(note) {
   )
   xhttpForPost.send(JSON.stringify(note))
 }
+```
+
 The code determines that the data is to be sent with an HTTP POST request and the data type is to be JSON. The data type is determined with a Content-type header. Then the data is sent as JSON-string.
 
-The application code is available at https://github.com/mluukkai/example_app. It's worth remembering that the application is only meant to demonstrate the concepts of the course. The code follows a poor style of development in some measure, and should not be used as an example when creating your own applications. The same is true for the URLs used. The URL new_note_spa, which new notes are sent to, does not adhere to current best practices.
+The application code is available at [https://github.com/mluukkai/example_app](https://github.com/mluukkai/example_app). It's worth remembering that the application is only meant to demonstrate the concepts of the course. The code follows a poor style of development in some measure, and should not be used as an example when creating your own applications. The same is true for the URLs used. The URL new_note_spa, which new notes are sent to, does not adhere to current best practices.
 
-JavaScript-libraries
+### JavaScript-libraries
+
 The sample app is done with so called vanilla JavaScript, using only the DOM-API and JavaScript to manipulate the structure of the pages.
 
 Instead of using JavaScript and the DOM-API only, different libraries containing tools that are easier to work with compared to the DOM-API are often used to manipulate pages. One of these libraries is the ever-so-popular jQuery.
@@ -561,6 +667,7 @@ You can submit all of the exercises into the same repository, or use multiple di
 
 One good way to name the directories in your submission repository is as follows:
 
+```
 part0
 part1
   courseinfo
@@ -569,6 +676,8 @@ part1
 part2
   phonebook
   countries
+```
+
 So, each part has its own directory, which contains a directory for each exercise set (like the unicafe exercises in part 1).
 
 The exercises are submitted one part at a time. When you have submitted the exercises for a part, you can no longer submit any missed exercises for that part.
