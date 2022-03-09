@@ -365,34 +365,36 @@ part2
   countries
 ```
 
-Commands
+### Docker workspace
 
 ```
 mkdir ~/react/fullstackopen_exercises
 cd ~/react/fullstackopen_exercises
 
-docker run --privileged -dit -v ${PWD}/work:/work -w /work -p 3002:3000 -p 3003:3001 --name exercises node:17 /bin/sh
+docker run -dit -v ${PWD}/work:/work -w /work -p 4002:3000 -p 4003:3001 --name exercises node:16 /bin/sh
 
 docker exec -it exercises bash
 ```
 
+### setup directories
+```
+mkdir part1
+mkdir part2
+cd part1
+```
 
-See this example submission repository!
+## 1.1: course information, step1
 
-For each part of the course there is a directory, which further branches into directories containing a series of exercises, like "unicafe" for part 1.
+Use create-react-app to initialize a new application. 
 
-For each web application for a series of exercises, it is recommended to submit all files relating to that application, except for the directory node_modules.
+```
+npx create-react-app courseinfo
+cd courseinfo
+```
 
-The exercises are submitted one part at a time. When you have submitted the exercises for a part of the course you can no longer submit undone exercises for the same part.
+Modify index.js to match the following
 
-Note that in this part, there are more exercises besides those found below. Do not submit your work until you have completed all of the exercises you want to submit for the part.
-
-
-1.1: course information, step1
-The application that we will start working on in this exercise will be further developed in a few of the following exercises. In this and other upcoming exercise sets in this course, it is enough to only submit the final state of the application. If desired, you may also create a commit for each exercise of the series, but this is entirely optional.
-
-Use create-react-app to initialize a new application. Modify index.js to match the following
-
+```
 import ReactDOM from 'react-dom'
 import App from './App'
 
@@ -400,8 +402,10 @@ ReactDOM.render(
   <App />, 
   document.getElementById('root')
 )
-and App.js to match the following
+``
 
+App.js 
+```
 const App = () => {
   const course = 'Half Stack application development'
   const part1 = 'Fundamentals of React'
@@ -429,9 +433,20 @@ const App = () => {
 }
 
 export default App
-and remove extra files (App.css, App.test.js, index.css, logo.svg, setupTests.js, reportWebVitals.js)).
+```
 
-Unfortunately, the entire application is in the same component. Refactor the code so that it consists of three new components: Header, Content, and Total. All data still resides in the App component, which passes the necessary data to each component using props. Header takes care of rendering the name of the course, Content renders the parts and their number of exercises and Total renders the total number of exercises.
+Delete App.css, App.test.js, index.css, logo.svg, setupTests.js, reportWebVitals.js.
+
+```
+cd src
+rm App.css App.test.js index.css logo.svg setupTests.js reportWebVitals.js
+```
+
+Refactor the code so that it consists of three new components: Header, Content, and Total. 
+
+
+
+All data still resides in the App component, which passes the necessary data to each component using props. Header takes care of rendering the name of the course, Content renders the parts and their number of exercises and Total renders the total number of exercises.
 
 Define the new components in file App.js.
 
